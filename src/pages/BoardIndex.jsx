@@ -54,6 +54,18 @@ export function BoardIndex() {
         }
     }
 
+
+    async function onToggleStarred(board) {
+        const boardToSave = { ...board, isStarred: !board.isStarred }
+        try {
+            const savedBoard = await updateBoard(boardToSave)
+            showSuccessMsg(`Board ${savedBoard.title} updated`)
+        } catch (err) {
+            showErrorMsg('Cannot update board')
+        }
+    }
+
+
     return (
 
         <section className="board-index">
@@ -80,6 +92,7 @@ export function BoardIndex() {
                 onRemoveBoard={onRemoveBoard}
                 onUpdateBoard={onUpdateBoard}
                 onAddBoard={onAddBoard}
+                onToggleStarred={onToggleStarred}
             />
 
         </section>

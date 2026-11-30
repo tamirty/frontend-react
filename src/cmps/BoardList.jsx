@@ -4,24 +4,28 @@ export function BoardList({
     boards,
     onRemoveBoard,
     onUpdateBoard,
-    onAddBoard
+    onAddBoard,
+    onToggleStarred
 }) {
+
+    const sortedBoards = [...boards].sort((a, b) => b.isStarred - a.isStarred)
+
     return (
         <ul className="board-list">
 
-            {boards.map(board =>
+            {sortedBoards.map(board =>
                 <li key={board._id}>
 
                     <BoardPreview board={board} />
 
-                    <div className="actions">
-                        <button onClick={() => onUpdateBoard(board)}>
-                            Edit
-                        </button>
+                    <button className="star-btn" onClick={() => onToggleStarred(board)}>
+                        {board.isStarred ? '✭' : '✩'}
+                    </button>
 
-                        <button onClick={() => onRemoveBoard(board._id)}>
-                            ×
-                        </button>
+                    <div className="actions">
+                        <button onClick={() => onUpdateBoard(board)}>Edit</button>
+                        <button onClick={() => onRemoveBoard(board._id)}>×</button>
+
                     </div>
 
                 </li>
