@@ -34,12 +34,11 @@ export function BoardFilter({ filterBy, setFilterBy }) {
     }
 
     return <section className="board-filter">
-            <h3>Filter:</h3>
             <input
                 type="text"
                 name="txt"
                 value={filterToEdit.txt}
-                placeholder="Search boards..."
+                placeholder="Search"
                 onChange={handleChange}
                 required
             />

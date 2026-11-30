@@ -31,6 +31,7 @@ export function BoardIndex() {
     async function onAddBoard() {
         const board = boardService.getEmptyBoard()
         board.title = prompt('Board Name?')
+        if (!board.title) return
         try {
             const savedBoard = await addBoard(board)
             showSuccessMsg(`Board added (id: ${savedBoard._id})`)
@@ -44,7 +45,7 @@ export function BoardIndex() {
         if (!title?.trim()) return
 
         const boardToSave = { ...board, title }
-        
+
         try {
             const savedBoard = await updateBoard(boardToSave)
             showSuccessMsg(`Board updated, new title: ${savedBoard.title}`)
@@ -54,16 +55,33 @@ export function BoardIndex() {
     }
 
     return (
+
         <section className="board-index">
-            <header>
-                <h2>Boards</h2>
-                {<button onClick={onAddBoard}>Add a Board</button>}
+            <BoardFilter
+                filterBy={filterBy}
+                setFilterBy={setFilterBy}
+            />
+
+            <h2 className="workspace-heading">
+                YOUR WORKSPACES
+            </h2>
+
+            <header className="workspace-header">
+
+                <div className="workspace-icon">T</div>
+
+                <h2>Trello Workspace</h2>
+
             </header>
-            <BoardFilter filterBy={filterBy} setFilterBy={setFilterBy} />
+
+
             <BoardList
                 boards={boards}
                 onRemoveBoard={onRemoveBoard}
-                onUpdateBoard={onUpdateBoard} />
+                onUpdateBoard={onUpdateBoard}
+                onAddBoard={onAddBoard}
+            />
+
         </section>
     )
 }

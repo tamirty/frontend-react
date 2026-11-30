@@ -1,28 +1,55 @@
 .board-index {
-    max-width: 1100px;
-    margin: 40px auto;
-    padding: 0 24px;
-    color: #172b4d;
+    min-height: calc(100dvh - 48px);
+    width: 100%;
+
+    padding: 40px;
+    box-sizing: border-box;
+
+    background-color: #1f1f21;
+    color: #d5d6d8;
 }
 
-.board-index > header {
+.board-index .workspace-heading {
+    font-size: 16px;
+    font-weight: 700;
+    color: #a9abad;
+
+    margin: 0 0 24px;
+}
+
+.board-index .workspace-header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
+    gap: 12px;
+
     margin-bottom: 24px;
+    padding: 0;
 }
 
-.board-index h2 {
-    margin: 0;
-    font-size: 22px;
+.workspace-header h2 {
+    font-size: 20px;
     font-weight: 600;
+    margin: 0;
 }
 
-.board-index > header button {
-    background-color: #0c66e4;
-    color: white;
-    border: none;
+.workspace-icon {
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    background: linear-gradient(#50c99b, #216b51);
+    color: #153d32;
+
     border-radius: 6px;
-    padding: 8px 16px;
-    cursor: pointer;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .board-index {
+        padding: 16px;
+    }
 }

@@ -1,23 +1,39 @@
-.board-preview {
-    padding: 14px;
-    min-height: 120px;
-    color: white;
-}
-
-.board-preview > header {
-    margin-bottom: 10px;
-    padding: 0;
-}
-
-.board-preview a {
-    color: white;
-    font-size: 16px;
-    font-weight: 600;
+.board-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    color: inherit;
     text-decoration: none;
 }
 
-.board-preview p {
-    margin: 4px 0;
-    font-size: 12px;
-    color: #ffffffcc;
+.board-link:hover {
+    text-decoration: none;
+}
+
+.board-preview {
+    overflow: hidden;
+    border-radius: 10px;
+    background-color: #1f1f21;
+    box-shadow: 0 1px 3px #00000080;
+    cursor: pointer;
+}
+
+.board-cover {
+    height: 100px;
+    background: linear-gradient(160deg, #6554c0, #da75bd);
+}
+
+.board-info {
+    padding: 12px;
+    color: #d5d6d8;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.board-preview:hover {
+    background-color: #303033;
+}
+
+.board-preview:hover .board-cover {
+    filter: brightness(1.1);
 }
