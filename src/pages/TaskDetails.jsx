@@ -1,5 +1,6 @@
+import '../assets/styles/cmps/board/TaskDetails.css'
 
-export function TaskDetails() {
+export function TaskDetails( task ) {
 
     return (
         <dialog className="task-details" ref={dialog}>
@@ -18,3 +19,10 @@ export function TaskDetails() {
         </dialog >
     )
 }
+
+    // return (
+    //     <section className="task-description">
+    //         <h3>Description</h3>
+    //         <p>{task.description || 'No description yet'}</p>
+    //     </section>
+    // )
