@@ -1,21 +1,23 @@
+import { useParams } from 'react-router'
 import '../assets/styles/cmps/board/TaskDetails.css'
+
 
 export function TaskDetails( task ) {
 
+    const { taskID } = useParams()
+    const task = useSelector(storeState => storeState.boardModule.board.groups.tasks.task)
     return (
-        <dialog className="task-details" ref={dialog}>
-            < Link to={`/board/${boardId}`}>
+        <dialog className="task-details" ref= { task }>            
+            <div className="task-header">
                 <button>X</button>
-            </Link >
-            <h1>Task Details</h1>
-            {
-                task &&
-                <div>
+            </div>
+                <div className="task-main">
                     <h3> {task.title}</h3>
-                    <div className="cmps-container">
-                        {cmps.map((cmp, idx) => <DynamicCmp cmp={cmp} key={idx} />)}
-                    </div>
-                </div >}
+                    <div> {task.labels} </div>
+                    <div> {task.assignedMembers} </div>
+                  <p>{task.description || 'No description yet'}</p>                   
+                </div >
+            <div className="task-activity"></div>    
         </dialog >
     )
 }
