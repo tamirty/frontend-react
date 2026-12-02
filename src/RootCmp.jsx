@@ -23,7 +23,7 @@ export function RootCmp() {
             <AppHeader />
             <UserMsg />
 
-            <main>
+            <main class="main-content board-details">
                 <Routes>
                     <Route path="" element={<HomePage />} />
                     <Route path="about" element={<AboutUs />}>

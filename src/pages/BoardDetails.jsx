@@ -33,7 +33,7 @@ export function BoardDetails() {
   }
 
   return (
-    <section className="board-details">
+    <>
       <header className="board-header">
         <h1>{board.title}</h1>
         <Link to="/board">Back to list</Link>
@@ -41,6 +41,6 @@ export function BoardDetails() {
 
       <GroupList groups={board.groups || []} />
 
-    </section>
+    </>
   )
 }
