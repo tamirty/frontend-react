@@ -24,9 +24,12 @@ export function TaskDetails() {
     return (<dialog className="task-details" open>
 
         <div className="task-header">
-            <h2>{task.title}</h2>
+            <h3 className="task-group-title" style={{ backgroundColor: group.style?.backgroundColor }}>{group.title}</h3>
             <button onClick={() => navigate(`/board/${boardId}`)}>X</button>
         </div>
+        <hr />
+        <h2>{task.title}</h2>
+
 
         <div className="task-main">
 

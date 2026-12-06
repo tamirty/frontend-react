@@ -19,7 +19,7 @@
     color: #b6c2cf;
 
     box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.6),
-                0 8px 24px rgba(0, 0, 0, 0.2);
+        0 8px 24px rgba(0, 0, 0, 0.2);
 }
 
 .task-header {
@@ -28,7 +28,7 @@
     justify-content: space-between;
     align-items: center;
     gap: 16px;
-    margin-bottom: 20px;
+    margin-bottom: 5px;
 }
 
 .task-header h2 {
@@ -70,6 +70,7 @@
     border-radius: 5px;
     font-size: 13px;
 }
+
 .task-info {
     display: flex;
     flex-wrap: wrap;
@@ -146,6 +147,24 @@
     font-size: 13px;
 }
 
- .task-info p { margin: 6px 0; font-size:14px; }
-.task-info-item { min-width:110px; }
-.task-status-priority span { color:#9fadbc; padding:0; margin:0; }
+.task-info p {
+    margin: 6px 0;
+    font-size: 14px;
+}
+
+.task-info-item {
+    min-width: 110px;
+}
+
+.task-status-priority span {
+    color: #9fadbc;
+    padding: 0;
+    margin: 0;
+}
+
+.task-group-title {
+    width: fit-content;
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-bottom: 0px;
+}
