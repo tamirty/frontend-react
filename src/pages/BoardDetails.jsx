@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useParams } from 'react-router-dom'
+import { useParams, Outlet } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
 
@@ -46,7 +46,7 @@ export function BoardDetails() {
       await updateGroup(board._id, group)
       showSuccessMsg(`Group updated (id: ${group.id})`)
     } catch (err) {
-      showErrorMsg('Cannot update group')      
+      showErrorMsg('Cannot update group')
     }
   }
 
@@ -76,6 +76,8 @@ export function BoardDetails() {
         onRemoveGroup={onRemoveGroup}
         onUpdateGroup={onUpdateGroup}
       />
+
+      <Outlet />
 
     </section>
   )

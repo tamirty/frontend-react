@@ -26,6 +26,7 @@
 @import "cmps/board/BoardDetails";
 @import "cmps/board/GroupList";
 @import "cmps/board/GroupPreview";
+@import "cmps/board/TaskDetails";
 
 @import "cmps/review/ReviewEdit";
 @import "cmps/review/ReviewList";

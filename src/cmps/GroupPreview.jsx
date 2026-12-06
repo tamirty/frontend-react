@@ -81,6 +81,7 @@ export function GroupPreview({ group, onUpdateGroup }) {
             )}
             <TaskList
                 tasks={group.tasks}
+                groupId={group.id}
                 onRemoveTask={onRemoveTask}
                 onUpdateTask={onUpdateTask}
             />
