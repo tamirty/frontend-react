@@ -1,57 +1,76 @@
 .app-header {
     display: flex;
-    min-height: 3.5rem;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
 
-    background-color: var(--clr4);
-    padding: .8rem 1rem;
-    
-    & nav {
-        display: flex;
-        width: 100%;
-        align-items: center;
-        gap: 1em;
-        
-        font-size: .8em;
+    width: 100%;
+    min-height: 48px;
+    padding: 8px 16px;
 
-        .active {
-            color: var(--clr1);
-        }
+    background-color: #1d2125;
+    color: #b6c2cf;
+    border-bottom: 1px solid #ffffff29;
+}
 
-        .logo {
-            font-size: 1.4em;
-            font-weight: bold;
-            margin-inline-end: 2em;
-        }
+.app-header nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
 
-        .login-link {
-            margin-inline-start: auto;
-        }
+.app-header nav a {
+    padding: 6px 12px;
+    margin: 0;
+    border-radius: 4px;
+    color: #b6c2cf;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+}
 
-        & button {
-            margin-inline-end: 0;
-        }
+.app-header nav a:hover {
+    background-color: #333c43;
+}
+
+.app-header nav a.active {
+    background-color: #1c2b41;
+    color: #579dff;
+    text-decoration: none;
+}
+
+.app-header .logo {
+    width: auto;
+    max-height: 28px;
+}
+
+.app-header button {
+    margin: 0;
+    border-radius: 4px;
+    background-color: #333c43;
+    color: #b6c2cf;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    margin-inline-start: auto;
+
+    color: var(--clr1);
+
+    .score {
+        padding: 8px;
+        background-color: var(--clr2);
+        border-radius: 50%;
+        margin: 10px;
+
+        color: var(--gray1);
     }
 
-    .user-info {
-        display: flex;
-        align-items: center;
-        margin-inline-start: auto;
-
-        color: var(--clr1);
-
-        .score {
-            padding: 8px;
-            background-color: var(--clr2);
-            border-radius: 50%;
-            margin: 10px;
-
-            color: var(--gray1);
-        }
-
-        & img {
-            width: 2em;
-            aspect-ratio: 1;
-            border-radius: 50%;
-        }
+    & img {
+        width: 2em;
+        aspect-ratio: 1;
+        border-radius: 50%;
     }
 }

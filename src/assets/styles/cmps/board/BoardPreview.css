@@ -37,3 +37,19 @@
 .board-preview:hover .board-cover {
     filter: brightness(1.1);
 }
+
+.board-preview {
+    background: #22272b;
+    border-radius: 8px;
+}
+
+.board-cover {
+    height: 84px;
+}
+
+.board-info {
+    color: #b6c2cf;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-weight: 600;
+}

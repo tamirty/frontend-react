@@ -82,3 +82,19 @@
 .board-list>li:hover .star-btn {
     opacity: 1;
 }
+
+.board-list {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+.create-board>button {
+    min-height: 130px;
+    background: #22272b;
+    color: #b6c2cf;
+    border: 0;
+    border-radius: 8px;
+}
+
+.board-list>li:focus-within .star-btn {
+    opacity: 1;
+}
