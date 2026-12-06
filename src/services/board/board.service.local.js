@@ -118,7 +118,21 @@ async function _createDemoBoards() {
                     id: 'g103',
                     title: 'To Do',
                     tasks: [
-                        { id: 'c104', title: 'Create header' }
+                        {
+    id: 'c104',
+    title: 'Create header',
+    status: 'todo',
+    priority: 'medium',
+    dueDate: null,
+    description: 'Build the main header of the website',
+    memberIds: [],
+    labelIds: [],
+    style: {},
+    archivedAt: null,
+    comments: [],
+    checklists: [],
+    byMember: null
+}
                     ],
                     style: {}
                 }

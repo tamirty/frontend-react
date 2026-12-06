@@ -1,5 +1,6 @@
-import React from 'react'
+
 import { Routes, Route } from 'react-router'
+import { TaskDetails } from './pages/TaskDetails'
 
 import { HomePage } from './pages/HomePage'
 import { AboutUs, AboutTeam, AboutVision } from './pages/AboutUs'
@@ -14,7 +15,7 @@ import { UserDetails } from './pages/UserDetails'
 import { AppHeader } from './cmps/AppHeader'
 import { AppFooter } from './cmps/AppFooter'
 import { UserMsg } from './cmps/UserMsg.jsx'
-import { LoginSignup, Login, Signup } from './pages/LoginSignup.jsx'
+
 
 
 export function RootCmp() {
@@ -23,7 +24,7 @@ export function RootCmp() {
             <AppHeader />
             <UserMsg />
 
-            <main class="main-content board-details">
+          <main className="main-content board-details">
                 <Routes>
                     <Route path="" element={<HomePage />} />
                     <Route path="about" element={<AboutUs />}>
@@ -32,14 +33,11 @@ export function RootCmp() {
                     </Route>
                     <Route path="board" element={<BoardIndex />} />
                     <Route path="board/:boardId" element={<BoardDetails />} />
+                    <Route path="task/:taskId" element={<TaskDetails />} />
                     <Route path="user/:id" element={<UserDetails />} />
                     <Route path="review" element={<ReviewIndex />} />
                     <Route path="chat" element={<ChatApp />} />
-                    <Route path="admin" element={<AdminIndex />} />
-                    <Route path="auth" element={<LoginSignup />}>
-                        <Route path="login" element={<Login />} />
-                        <Route path="signup" element={<Signup />} />
-                    </Route>
+                  <Route path="admin" element={<AdminIndex />} />
                 </Routes>
             </main>
             <AppFooter />
