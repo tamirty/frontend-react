@@ -1,20 +1,15 @@
-import { Link } from 'react-router-dom'
-import { TaskPreview } from './TaskPreview'
+import { TaskPreview } from "./TaskPreview"
 
-export function TaskList({ tasks }) {
+export function TaskList({ tasks, onRemoveTask, onUpdateTask }) {
     return (
-        <section className="task-list">
-            {!tasks.length ? (
-                <h1 style={{ alignSelf: 'center' }}>It's empty here...</h1>
-            ) : (
-                <ul>
-                    {tasks.map(task => (
-                        <li key={task.id}>
-                                <TaskPreview task={task} />
-                        </li>
-                    ))}
-                </ul>
+        <ul className="task-list">
+            {tasks.map(task =>
+                <li key={task.id}>
+                    <TaskPreview task={task} />
+                    <button onClick={() => onRemoveTask(task.id)}>X</button>
+                    <button onClick={() => onUpdateTask(task)}>Edit</button>
+                </li>
             )}
-        </section>
+        </ul>
     )
 }

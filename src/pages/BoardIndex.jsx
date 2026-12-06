@@ -54,7 +54,6 @@ export function BoardIndex() {
         }
     }
 
-
     async function onToggleStarred(board) {
         const boardToSave = { ...board, isStarred: !board.isStarred }
         try {
@@ -64,7 +63,6 @@ export function BoardIndex() {
             showErrorMsg('Cannot update board')
         }
     }
-
 
     return (
 
