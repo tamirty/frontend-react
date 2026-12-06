@@ -5,8 +5,10 @@ export function GroupList({ groups, onAddGroup, onRemoveGroup, onUpdateGroup }) 
         <ul className="group-list">
             {groups.map(group =>
                 <li key={group.id}>
-                    <GroupPreview group={group} onUpdateGroup={onUpdateGroup} />
-                    <button onClick={() => onRemoveGroup(group.id)}>X</button>
+                    <GroupPreview 
+                    group={group} 
+                    onUpdateGroup={onUpdateGroup}
+                    onRemoveGroup={onRemoveGroup} />
                 </li>
 
             )}

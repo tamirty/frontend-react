@@ -102,3 +102,139 @@
 .add-task-btn:hover {
     background: #ffffff15;
 }
+
+.group-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.group-header input[type="color"] {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.group-header input:not([type="color"]) {
+    min-width: 0;
+    width: 100%;
+}
+
+.group-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.group-menu-btn {
+    background: transparent;
+    color: #b6c2cf;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 10px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.group-menu-btn:hover {
+    background-color: #ffffff20;
+}
+
+.group-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 100;
+
+    width: 250px;
+    padding: 12px;
+
+    background-color: #282e33;
+    color: #b6c2cf;
+    border: 1px solid #454f59;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px #0005;
+}
+
+.group-menu-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.group-menu-header h4 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.group-menu-header button {
+    background: transparent;
+    color: #b6c2cf;
+    margin: 0;
+    font-size: 18px;
+}
+
+.group-color-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.group-menu hr {
+    border: none;
+    border-top: 1px solid #454f59;
+    margin: 8px 0;
+}
+
+.delete-group-btn {
+    width: 100%;
+    margin: 0;
+    padding: 8px;
+    text-align: left;
+    background: transparent;
+    color: #f87168;
+    border-radius: 4px;
+}
+
+.delete-group-btn:hover {
+    background-color: #ffffff15;
+}
+
+.group-menu {
+    position: fixed;
+    position-area: bottom span-right;
+    position-try-fallbacks: flip-block, flip-inline;
+    inset: auto;
+    margin: 8px 0 0;
+
+    width: 250px;
+    padding: 12px;
+
+    background-color: #282e33;
+    color: #b6c2cf;
+    border: 1px solid #454f59;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px #0005;
+}
+
+.group-color-option:hover {
+    background-color: #ffffff15;
+    border-radius: 4px;
+}
+
+.group-menu .add-task-btn {
+    width: 100%;
+    text-align: left;
+    margin: 0;
+}

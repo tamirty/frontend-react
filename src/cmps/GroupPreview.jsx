@@ -6,7 +6,7 @@ import { boardService } from '../services/board'
 import { TaskList } from './TaskList'
 import { addNewTask, removeTask, updateTask } from '../store/actions/task.actions'
 
-export function GroupPreview({ group, onUpdateGroup }) {
+export function GroupPreview({ group, onUpdateGroup, onRemoveGroup }) {
     const { boardId } = useParams()
 
     const [isEditing, setIsEditing] = useState(false)
@@ -63,22 +63,79 @@ export function GroupPreview({ group, onUpdateGroup }) {
 
 
     return (
-        <article className="group-preview">
-            {isEditing ? (
-                <input
-                    value={title}
-                    onChange={ev => setTitle(ev.target.value)}
-                    onBlur={onSaveTitle}
-                    onKeyDown={ev => {
-                        if (ev.key === 'Enter') ev.target.blur()
-                    }}
-                    autoFocus
-                />
-            ) : (
-                <h3 onClick={() => setIsEditing(true)}>
-                    {title}
-                </h3>
-            )}
+        <article
+            className="group-preview"
+            style={{ backgroundColor: group.style?.backgroundColor }}
+        >
+            <div className="group-header">
+                {isEditing ? (
+                    <input
+                        value={title}
+                        onChange={ev => setTitle(ev.target.value)}
+                        onBlur={onSaveTitle}
+                        onKeyDown={ev => {
+                            if (ev.key === 'Enter') ev.target.blur()
+                        }}
+                        autoFocus
+                    />
+                ) : (
+                    <h3 onClick={() => setIsEditing(true)}>
+                        {title}
+                    </h3>
+                )}
+
+                <button
+                    className="group-menu-btn"
+                    popoverTarget={`menu-${group.id}`}
+                >
+                    •••
+                </button>
+
+                <div
+                    className="group-menu"
+                    id={`menu-${group.id}`}
+                    popover="auto"
+                >
+                    <header className="group-menu-header">
+                        <h4>List actions</h4>
+
+                        <button
+                            popoverTarget={`menu-${group.id}`}
+                            popoverTargetAction="hide"
+                        >
+                            ×
+                        </button>
+                    </header>
+
+                    <label className="group-color-option">
+                        Change list color
+
+                        <input
+                            type="color"
+                            value={group.style?.backgroundColor || '#101418'}
+                            onChange={ev => onUpdateGroup({
+                                ...group,
+                                style: {
+                                    ...group.style,
+                                    backgroundColor: ev.target.value
+                                }
+                            })}
+                        />
+                    </label>
+
+                    <hr />
+
+                    <button
+                        className="delete-group-btn"
+                        onClick={() => onRemoveGroup(group.id)}
+                    >
+                        Delete list
+                    </button>
+                    <button className="add-task-btn" onClick={onAddTask}>Add Card</button>
+                </div>
+
+            </div>
+
             <TaskList
                 tasks={group.tasks}
                 groupId={group.id}
