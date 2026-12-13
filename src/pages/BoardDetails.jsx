@@ -1,3 +1,5 @@
+import { DragDropProvider, DragOverlay } from '@dnd-kit/react'
+import { moveTask } from '../store/actions/task.actions'
 import { useEffect } from 'react'
 import { useParams, Outlet } from 'react-router-dom'
 import { useSelector } from 'react-redux'
@@ -11,7 +13,39 @@ import { addNewGroup, removeGroup, updateGroup } from '../store/actions/group.ac
 import { UserAvatar } from '../cmps/UserAvatar'
 
 export function BoardDetails() {
+async function onDragEnd(event) {
+    if (event.canceled) return
 
+    const { source, target } = event.operation
+
+    if (!target) return
+
+    const sourceGroupId = source.data.groupId
+    const targetGroupId = target.data.groupId
+
+    if (sourceGroupId === targetGroupId) return
+
+    const targetGroup = board.groups.find(
+        group => group.id === targetGroupId
+    )
+
+    if (!targetGroup) return
+
+    try {
+        await moveTask(
+            board._id,
+            sourceGroupId,
+            targetGroupId,
+            source.id,
+            targetGroup.tasks.length
+        )
+
+        showSuccessMsg('Task moved successfully')
+    } catch (err) {
+        showErrorMsg('Cannot move task')
+        console.log(err)
+    }
+}
   const { boardId } = useParams()
   const board = useSelector(storeState => storeState.boardModule.board)
 
@@ -80,12 +114,23 @@ export function BoardDetails() {
         <Link to="/board">Back to board list</Link>
       </header>
 
-      <GroupList
-        groups={board.groups || []}
-        onAddGroup={onAddGroup}
-        onRemoveGroup={onRemoveGroup}
-        onUpdateGroup={onUpdateGroup}
-      />
+      <DragDropProvider onDragEnd={onDragEnd}>
+        <GroupList
+          groups={board.groups || []}
+          onAddGroup={onAddGroup}
+          onRemoveGroup={onRemoveGroup}
+          onUpdateGroup={onUpdateGroup}
+        />
+
+        <DragOverlay>
+          {source => (
+            <div className="task-preview">
+              {source.id}
+            </div>
+          )}
+        </DragOverlay>
+      </DragDropProvider>
+
       <Outlet />
     </section>
   )

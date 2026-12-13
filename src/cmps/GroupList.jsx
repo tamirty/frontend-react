@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { GroupPreview } from './GroupPreview'
+import { DragDropProvider } from '@dnd-kit/react'
 
 export function GroupList({ groups, onAddGroup, onRemoveGroup, onUpdateGroup }) {
 

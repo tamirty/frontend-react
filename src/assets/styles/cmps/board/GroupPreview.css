@@ -1,3 +1,4 @@
+
 .group-preview {
     box-sizing: border-box;
     width: 272px;
@@ -67,10 +68,10 @@
     outline: 2px solid #579dff;
 }
 
-.task-list>li>button {
+/* Task action buttons */
+.task-list>li>.task-action-btn {
     position: absolute;
     top: 4px;
-    right: 4px;
     background: #333c43;
     color: #b6c2cf;
     border: 0;
@@ -81,13 +82,34 @@
     opacity: 0;
 }
 
-.task-list>li>button:nth-of-type(2) {
+.remove-btn {
+    right: 4px;
+}
+
+.edit-btn {
     right: 30px;
 }
 
-.task-list>li:hover>button,
-.task-list>li:focus-within>button {
+.task-list>li:hover>.task-action-btn,
+.task-list>li:focus-within>.task-action-btn {
     opacity: 1;
+}
+
+/* Drag handle */
+.task-list>li>.drag-handle {
+    position: static;
+    opacity: 1;
+    cursor: grab;
+    background: transparent;
+    color: #9fadbc;
+    border: none;
+    padding: 4px;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.drag-handle:active {
+    cursor: grabbing;
 }
 
 .add-task-btn {
@@ -198,10 +220,8 @@
     position-try-fallbacks: flip-block, flip-inline;
     inset: auto;
     margin: 8px 0 0;
-
     width: 250px;
     padding: 12px;
-
     background-color: #282e33;
     color: #b6c2cf;
     border: 1px solid #454f59;
@@ -291,4 +311,9 @@
     width: 24px;
     height: 24px;
     font-size: 10px;
+}
+
+.group-preview.drop-target {
+    outline: 2px dashed #579dff;
+    outline-offset: 3px;
 }
