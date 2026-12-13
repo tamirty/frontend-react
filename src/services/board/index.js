@@ -12,6 +12,8 @@ export const boardService = {
     getEmptyGroup,
     getEmptyTask,
     getDefaultFilter,
+    getGroupColors,
+    getDefaultLabels,
     ...service
 }
 
@@ -25,7 +27,7 @@ function getEmptyBoard() {
             backgroundImage: ''
         },
         members: [],
-        labels: [],
+        labels: getDefaultLabels(),
         groups: [],
         activities: [],
         createdBy: null,
@@ -38,9 +40,10 @@ function getEmptyGroup() {
         title: '',
         archivedAt: null,
         tasks: [],
-        style: {}
+        style: { backgroundColor: '#101418' }
     }
 }
+
 function getEmptyTask() {
     return {
         id: makeId(),
@@ -65,6 +68,32 @@ function getDefaultFilter() {
         sortField: '',
         sortDir: '',
     }
+}
+
+function getGroupColors() {
+    return [
+        '#164b35',
+        '#533f04',
+        '#5f3811',
+        '#5d1f1a',
+        '#352c63',
+        '#09326c',
+        '#164555',
+        '#37471f',
+        '#50253f',
+        '#4a354f'
+    ]
+}
+
+function getDefaultLabels() {
+    return [
+        { id: 'l101', title: 'Feature', color: '#216e4e' },
+        { id: 'l102', title: 'Bug', color: '#ae2e24' },
+        { id: 'l103', title: 'Urgent', color: '#946f00' },
+        { id: 'l104', title: 'Design', color: '#0055cc' },
+        { id: 'l105', title: 'Research', color: '#5e4db2' },
+        { id: 'l106', title: 'Improvement', color: '#a54800' }
+    ]
 }
 
 

@@ -8,7 +8,7 @@ import { loadBoard, addBoardMsg } from '../store/actions/board.actions'
 import { GroupList } from '../cmps/GroupList'
 import { boardService } from '../services/board/'
 import { addNewGroup, removeGroup, updateGroup } from '../store/actions/group.actions'
-
+import { UserAvatar } from '../cmps/UserAvatar'
 
 export function BoardDetails() {
 
@@ -19,9 +19,9 @@ export function BoardDetails() {
     loadBoard(boardId)
   }, [boardId])
 
-  async function onAddGroup() {
+  async function onAddGroup(title) {
     const group = boardService.getEmptyGroup()
-    group.title = prompt('Group Name?')
+    group.title = title
     if (!group.title?.trim()) return
 
     try {
@@ -67,6 +67,16 @@ export function BoardDetails() {
     <section className="board-details">
       <header className="board-header">
         <h1>{board.title}</h1>
+
+        <div className="board-members">
+          {board.members.map(member => (
+            <UserAvatar
+              key={member._id}
+              user={member}
+            />
+          ))}
+        </div>
+
         <Link to="/board">Back to board list</Link>
       </header>
 
@@ -76,9 +86,7 @@ export function BoardDetails() {
         onRemoveGroup={onRemoveGroup}
         onUpdateGroup={onUpdateGroup}
       />
-
       <Outlet />
-
     </section>
   )
 }

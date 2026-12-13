@@ -9,6 +9,8 @@
     overflow-x: auto;
     box-sizing: border-box;
     max-width: 100%;
+    min-height: 0;
+    flex: 1;
 }
 
 .group-list>li {
@@ -46,4 +48,46 @@
     background: #ffffff26;
     color: white;
     font-weight: 600;
+}
+
+.add-group-form {
+    box-sizing: border-box;
+    width: 272px;
+    background: #161a1d;
+    border-radius: 12px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.add-group-form input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 8px;
+    background: #22272b;
+    color: #b6c2cf;
+    border: 2px solid #579dff;
+    border-radius: 5px;
+}
+
+.add-group-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.add-group-actions button {
+    margin: 0;
+}
+
+.add-group-actions button[type="submit"] {
+    background: #579dff;
+    color: #1d2125;
+}
+
+.add-group-actions button[type="button"] {
+    background: transparent;
+    color: #b6c2cf;
+    font-size: 22px;
 }

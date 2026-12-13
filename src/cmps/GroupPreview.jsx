@@ -11,6 +11,7 @@ export function GroupPreview({ group, onUpdateGroup, onRemoveGroup }) {
 
     const [isEditing, setIsEditing] = useState(false)
     const [title, setTitle] = useState(group.title)
+    const colors = boardService.getGroupColors()
 
     function onSaveTitle() {
         setIsEditing(false)
@@ -86,7 +87,7 @@ export function GroupPreview({ group, onUpdateGroup, onRemoveGroup }) {
 
                 <button
                     className="group-menu-btn"
-                    popoverTarget={`menu-${group.id}`}
+                    popovertarget={`menu-${group.id}`}
                 >
                     •••
                 </button>
@@ -100,28 +101,47 @@ export function GroupPreview({ group, onUpdateGroup, onRemoveGroup }) {
                         <h4>List actions</h4>
 
                         <button
-                            popoverTarget={`menu-${group.id}`}
-                            popoverTargetAction="hide"
+                            popovertarget={`menu-${group.id}`}
+                            popovertargetaction="hide"
                         >
                             ×
                         </button>
                     </header>
 
-                    <label className="group-color-option">
-                        Change list color
+                    <div className="group-color-picker">
+                        <h4>Change list color</h4>
 
-                        <input
-                            type="color"
-                            value={group.style?.backgroundColor || '#101418'}
-                            onChange={ev => onUpdateGroup({
-                                ...group,
-                                style: {
-                                    ...group.style,
-                                    backgroundColor: ev.target.value
-                                }
-                            })}
-                        />
-                    </label>
+                        <div className="group-colors">
+                            {colors.map(color => (
+                                <button
+                                    key={color}
+                                    className="group-color-btn"
+                                    style={{ backgroundColor: color }}
+                                    onClick={() => onUpdateGroup({
+                                        ...group,
+                                        style: {
+                                            ...group.style,
+                                            backgroundColor: color
+                                        }
+                                    })}
+                                >
+                                    {group.style?.backgroundColor === color && '✓'}
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+                    <button
+                        className="remove-color-btn"
+                        onClick={() => onUpdateGroup({
+                            ...group,
+                            style: {
+                                ...group.style,
+                                backgroundColor: null
+                            }
+                        })}
+                    >
+                        Remove color
+                    </button>
 
                     <hr />
 

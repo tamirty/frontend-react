@@ -9,7 +9,7 @@ import { ChatApp } from './pages/Chat.jsx'
 import { AdminIndex } from './pages/AdminIndex.jsx'
 
 import { BoardDetails } from './pages/BoardDetails'
-import { TaskDetails } from './pages/TaskDetails'
+import { TaskDetails } from './cmps/TaskDetails'
 import { UserDetails } from './pages/UserDetails'
 
 import { AppHeader } from './cmps/AppHeader'

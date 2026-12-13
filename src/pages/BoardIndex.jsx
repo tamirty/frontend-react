@@ -84,7 +84,6 @@ export function BoardIndex() {
 
             </header>
 
-
             <BoardList
                 boards={boards}
                 onRemoveBoard={onRemoveBoard}
@@ -92,7 +91,6 @@ export function BoardIndex() {
                 onAddBoard={onAddBoard}
                 onToggleStarred={onToggleStarred}
             />
-
         </section>
     )
 }
