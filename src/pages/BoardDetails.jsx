@@ -64,7 +64,9 @@ export function BoardDetails() {
   }
 
   return (
-    <section className="board-details">
+    <section className="board-details" style={{
+      background: board.style?.backgroundColor
+    }}>
       <header className="board-header">
         <h1>{board.title}</h1>
 

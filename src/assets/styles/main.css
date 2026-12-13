@@ -24,6 +24,7 @@
 @import "cmps/board/BoardPreview";
 @import "cmps/board/BoardFilter";
 @import "cmps/board/BoardDetails";
+@import "cmps/board/BoardCreate";
 @import "cmps/board/GroupList";
 @import "cmps/board/GroupPreview";
 @import "cmps/board/TaskDetails";

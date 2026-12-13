@@ -3,8 +3,8 @@ import { BoardPreview } from './BoardPreview'
 export function BoardList({
     boards,
     onRemoveBoard,
-    onUpdateBoard,
-    onAddBoard,
+    onOpenBoardEdit,
+    onOpenBoardCreate,
     onToggleStarred
 }) {
 
@@ -23,7 +23,7 @@ export function BoardList({
                     </button>
 
                     <div className="actions">
-                        <button onClick={() => onUpdateBoard(board)}>Edit</button>
+                        <button onClick={() => onOpenBoardEdit(board)}>Edit</button>
                         <button onClick={() => onRemoveBoard(board._id)}>×</button>
 
                     </div>
@@ -32,7 +32,7 @@ export function BoardList({
             )}
 
             <li className="create-board">
-                <button onClick={onAddBoard}>
+                <button onClick={onOpenBoardCreate}>
                     Create new board
                 </button>
             </li>
