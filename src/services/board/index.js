@@ -24,7 +24,8 @@ function getEmptyBoard() {
         isStarred: false,
         archivedAt: null,
         style: {
-            backgroundImage: ''
+            backgroundImage: '',
+            backgroundColor: '#0079bf'
         },
         members: [],
         labels: getDefaultLabels(),

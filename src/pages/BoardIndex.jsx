@@ -9,15 +9,28 @@ import { userService } from '../services/user'
 
 import { BoardList } from '../cmps/BoardList'
 import { BoardFilter } from '../cmps/BoardFilter'
+import { BoardCreate } from '../cmps/BoardCreate'
 
 export function BoardIndex() {
 
     const [filterBy, setFilterBy] = useState(boardService.getDefaultFilter())
+    const [isBoardFormOpen, setIsBoardFormOpen] = useState(false)
+    const [boardToEdit, setBoardToEdit] = useState(null)
     const boards = useSelector(storeState => storeState.boardModule.boards)
 
     useEffect(() => {
         loadBoards(filterBy)
     }, [filterBy])
+
+    function onOpenBoardCreate() {
+        setBoardToEdit(null)
+        setIsBoardFormOpen(true)
+    }
+
+    function onOpenBoardEdit(board) {
+        setBoardToEdit(board)
+        setIsBoardFormOpen(true)
+    }
 
     async function onRemoveBoard(boardId) {
         try {
@@ -28,23 +41,34 @@ export function BoardIndex() {
         }
     }
 
-    async function onAddBoard() {
+    async function onAddBoard(title, color) {
         const board = boardService.getEmptyBoard()
-        board.title = prompt('Board Name?')
+
+        board.title = title
+        board.style.backgroundColor = color
+
         if (!board.title) return
+
         try {
             const savedBoard = await addBoard(board)
             showSuccessMsg(`Board added (id: ${savedBoard._id})`)
         } catch (err) {
             showErrorMsg('Cannot add board')
+            throw err
         }
     }
 
-    async function onUpdateBoard(board) {
-        const title = prompt('New title?', board.title)
+    async function onUpdateBoard(title, color) {
         if (!title?.trim()) return
 
-        const boardToSave = { ...board, title }
+        const boardToSave = {
+            ...boardToEdit,
+            title,
+            style: {
+                ...boardToEdit.style,
+                backgroundColor: color
+            }
+        }
 
         try {
             const savedBoard = await updateBoard(boardToSave)
@@ -87,10 +111,18 @@ export function BoardIndex() {
             <BoardList
                 boards={boards}
                 onRemoveBoard={onRemoveBoard}
-                onUpdateBoard={onUpdateBoard}
-                onAddBoard={onAddBoard}
+                onOpenBoardEdit={onOpenBoardEdit}
+                onOpenBoardCreate={onOpenBoardCreate}
                 onToggleStarred={onToggleStarred}
             />
+            
+            {isBoardFormOpen && (
+                <BoardCreate
+                    boardToEdit={boardToEdit}
+                    onSaveBoard={boardToEdit ? onUpdateBoard : onAddBoard}
+                    onClose={() => setIsBoardFormOpen(false)}
+                />
+            )}
         </section>
     )
 }

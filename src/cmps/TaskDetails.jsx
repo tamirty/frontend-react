@@ -55,6 +55,17 @@ export function TaskDetails() {
         await updateTask(boardId, groupId, taskToSave)
     }
 
+    async function onUpdateDueDate({ target }) {
+
+        const dueDate = target.value
+            ? new Date(target.value).getTime()
+            : null
+
+        const taskToSave = { ...task, dueDate }
+
+        await updateTask(boardId, groupId, taskToSave)
+    }
+
     async function onAddLabel(label) {
         await addLabel(boardId, label)
     }
@@ -188,11 +199,15 @@ export function TaskDetails() {
 
                         <div className="task-info-item">
                             <h4>Due date</h4>
-                            <p>
-                                {task.dueDate
-                                    ? new Date(task.dueDate).toLocaleDateString('he-IL')
-                                    : 'No due date'}
-                            </p>
+
+                            <input
+                                className="task-due-date"
+                                type="date"
+                                value={task.dueDate
+                                    ? new Date(task.dueDate).toISOString().split('T')[0]
+                                    : ''}
+                                onChange={onUpdateDueDate}
+                            />
                         </div>
 
                     </div>
@@ -216,7 +231,7 @@ export function TaskDetails() {
                     <div className="activity-item">
                         <div>
                             <span className="activity-member">
-                                David Cohen
+                                {task.byMember?.fullname}
                             </span>
                             <p>Created this task</p>
                         </div>

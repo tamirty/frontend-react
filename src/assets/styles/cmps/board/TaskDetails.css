@@ -352,3 +352,14 @@
     font-weight: 600;
     line-height: 1.3;
 }
+
+.task-due-date {
+    background-color: #333c43;
+    color: #b6c2cf;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 12px;
+    font-family: inherit;
+    cursor: pointer;
+    color-scheme: dark;
+}
