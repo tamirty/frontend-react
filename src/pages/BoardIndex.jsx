@@ -102,9 +102,9 @@ export function BoardIndex() {
 
             <header className="workspace-header">
 
-                <div className="workspace-icon">T</div>
+                {/* <div className="workspace-icon">T</div> */}
 
-                <h2>Trello Workspace</h2>
+                <h2>Trelloading Workspace</h2>
 
             </header>
 
