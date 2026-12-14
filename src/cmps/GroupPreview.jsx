@@ -1,4 +1,3 @@
-import { useDroppable } from '@dnd-kit/react'
 import { useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { showSuccessMsg, showErrorMsg } from '../services/event-bus.service'
@@ -6,19 +5,40 @@ import { showSuccessMsg, showErrorMsg } from '../services/event-bus.service'
 import { boardService } from '../services/board'
 import { TaskList } from './TaskList'
 import { addNewTask, removeTask, updateTask } from '../store/actions/task.actions'
+import { useSortable } from '@dnd-kit/sortable'
+import { CSS } from '@dnd-kit/utilities'
 
 export function GroupPreview({ group, onUpdateGroup, onRemoveGroup }) {
     const { boardId } = useParams()
 
     const [isEditing, setIsEditing] = useState(false)
-    const { ref, isDropTarget } = useDroppable({
-    id: `group-${group.id}`,
-    data: {
-        groupId: group.id,
-    },
-})
     const [title, setTitle] = useState(group.title)
     const colors = boardService.getGroupColors()
+
+    const {
+        attributes,
+        listeners,
+        setNodeRef,
+        transform,
+        transition,
+        isDragging,
+        isOver
+    } = useSortable({
+        id: group.id,
+        data: {
+            type: 'group',
+            groupId: group.id
+        }
+    })
+
+    const style = {
+        backgroundColor: group.style?.backgroundColor,
+        transform: CSS.Transform.toString(transform),
+        transition,
+        opacity: isDragging ? 0.5 : 1,
+        position: 'relative',
+        zIndex: isDragging ? 10 : undefined
+    }
 
     function onSaveTitle() {
         setIsEditing(false)
@@ -69,13 +89,20 @@ export function GroupPreview({ group, onUpdateGroup, onRemoveGroup }) {
         }
     }
 
-
     return (
         <article
-    ref={ref}
-    className={`group-preview ${isDropTarget ? 'drop-target' : ''}`}
-    style={{ backgroundColor: group.style?.backgroundColor }}
->
+            ref={setNodeRef}
+            className={`group-preview ${isOver ? 'drag-over' : ''}`}
+            style={style}
+            {...attributes}
+            onPointerDown={ev => {
+                if (ev.target.closest(
+                    'button, input, textarea, .task-list, .group-menu, h3'
+                )) return
+
+                listeners?.onPointerDown?.(ev)
+            }}
+        >
             <div className="group-header">
                 {isEditing ? (
                     <input

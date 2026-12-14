@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { GroupPreview } from './GroupPreview'
-import { DragDropProvider } from '@dnd-kit/react'
+import { SortableContext, horizontalListSortingStrategy } from '@dnd-kit/sortable'
 
 export function GroupList({ groups, onAddGroup, onRemoveGroup, onUpdateGroup }) {
 
@@ -22,48 +22,54 @@ export function GroupList({ groups, onAddGroup, onRemoveGroup, onUpdateGroup }) 
     }
 
     return (
-        <ul className="group-list">
-            {groups.map(group =>
-                <li key={group.id}>
-                    <GroupPreview
-                        group={group}
-                        onUpdateGroup={onUpdateGroup}
-                        onRemoveGroup={onRemoveGroup}
-                    />
-                </li>
-
-            )}
-            <li>
-                {isAdding ? (
-                    <form className="add-group-form" onSubmit={onSaveGroup}>
-                        <input
-                            type="text"
-                            placeholder="Enter list name..."
-                            value={title}
-                            onChange={handleChange}
-                            autoFocus
+        <SortableContext
+            items={groups.map(group => group.id)}
+            strategy={horizontalListSortingStrategy}
+        >
+            <ul className="group-list">
+                {groups.map(group =>
+                    <li key={group.id}>
+                        <GroupPreview
+                            group={group}
+                            onUpdateGroup={onUpdateGroup}
+                            onRemoveGroup={onRemoveGroup}
                         />
+                    </li>
 
-                        <div className="add-group-actions">
-                            <button type="submit">Add list</button>
-
-                            <button
-                                type="button"
-                                onClick={() => setIsAdding(false)}
-                            >
-                                ×
-                            </button>
-                        </div>
-                    </form>
-                ) : (
-                    <button
-                        className="add-group-btn"
-                        onClick={() => setIsAdding(true)}
-                    >
-                        + Add another list
-                    </button>
                 )}
-            </li>
-        </ul>
+                <li>
+                    {isAdding ? (
+                        <form className="add-group-form" onSubmit={onSaveGroup}>
+                            <input
+                                type="text"
+                                placeholder="Enter list name..."
+                                value={title}
+                                onChange={handleChange}
+                                autoFocus
+                            />
+
+                            <div className="add-group-actions">
+                                <button type="submit">Add list</button>
+
+                                <button
+                                    type="button"
+                                    onClick={() => setIsAdding(false)}
+                                >
+                                    ×
+                                </button>
+                            </div>
+                        </form>
+                    ) : (
+                        <button
+                            className="add-group-btn"
+                            onClick={() => setIsAdding(true)}
+                        >
+                            + Add another list
+                        </button>
+                    )}
+                </li>
+            </ul>
+        </SortableContext>
+
     )
 }

@@ -1,57 +1,25 @@
-import { useDraggable } from '@dnd-kit/react'
 import { TaskPreview } from "./TaskPreview"
+import {
+    SortableContext,
+    verticalListSortingStrategy
+} from '@dnd-kit/sortable'
 
 export function TaskList({ tasks, onRemoveTask, onUpdateTask, groupId }) {
     return (
-        <ul className="task-list">
-            {tasks.map(task => (
-                <DraggableTask
-                    key={task.id}
-                    task={task}
-                    groupId={groupId}
-                    onRemoveTask={onRemoveTask}
-                    onUpdateTask={onUpdateTask}
-                />
-            ))}
-        </ul>
+        <SortableContext
+            items={tasks.map(task => task.id)}
+            strategy={verticalListSortingStrategy}>
+            <ul className="task-list">
+                {tasks.map(task =>
+                    <li key={task.id}>
+                        <TaskPreview
+                            task={task}
+                            groupId={groupId} />
+                        <button onClick={() => onRemoveTask(task.id)}>X</button>
+                        <button onClick={() => onUpdateTask(task)}>Edit</button>
+                    </li>
+                )}
+            </ul>
+        </SortableContext>
     )
 }
-function DraggableTask({ task, groupId, onRemoveTask, onUpdateTask }) {
-const { ref, handleRef, isDragging } = useDraggable({
-    id: task.id,
-    data: {
-        taskId: task.id,
-        groupId,
-    },
-})
-return (
-    <li ref={ref} className={isDragging ? 'dragging' : ''}>
-        <button
-            ref={handleRef}
-            className="drag-handle"
-            type="button"
-            title="Drag task"
-        >
-            ⠿
-        </button>
-
-        <TaskPreview task={task} groupId={groupId} />
-
-   <button
-    type="button"
-    className="task-action-btn remove-btn"
-    onClick={() => onRemoveTask(task.id)}
->
-    X
-</button>
-
-<button
-    type="button"
-    className="task-action-btn edit-btn"
-    onClick={() => onUpdateTask(task)}
->
-    Edit
-</button>
-    </li>
-)
- }

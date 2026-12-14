@@ -187,7 +187,7 @@ export function TaskDetails() {
                             </div>
                         </div>
 
-                        <div className="task-info-item">
+                        {/* <div className="task-info-item">
                             <h4>Status</h4>
                             <p>{task.status || 'Not set'}</p>
                         </div>
@@ -195,7 +195,7 @@ export function TaskDetails() {
                         <div className="task-info-item">
                             <h4>Priority</h4>
                             <p>{task.priority || 'Not set'}</p>
-                        </div>
+                        </div> */}
 
                         <div className="task-info-item">
                             <h4>Due date</h4>
@@ -221,12 +221,12 @@ export function TaskDetails() {
 
                 <aside className="task-activity">
 
-                    <h4>Comments and activity</h4>
+                    {/* <h4>Comments and activity</h4>
 
                     <textarea
                         className="task-comment-input"
                         placeholder="Write a comment..."
-                    />
+                    /> */}
 
                     <div className="activity-item">
                         <div>
