@@ -34,3 +34,21 @@ export async function updateTask(boardId, groupId, taskToSave) {
         throw err
     }
 }
+
+export async function moveTask(boardId, sourceGroupId, targetGroupId, taskId, targetIndex) {
+    try {
+        const savedBoard = await boardService.moveTask(
+            boardId,
+            sourceGroupId,
+            targetGroupId,
+            taskId,
+            targetIndex
+        )
+
+        store.dispatch({ type: UPDATE_BOARD, board: savedBoard })
+        return savedBoard
+    } catch (err) {
+        console.log('Cannot move task', err)
+        throw err
+    }
+}

@@ -19,9 +19,11 @@ export const boardService = {
     addTask,
     removeTask,
     updateTask,
+    moveTask,
     addLabel,
     updateLabel,
     removeLabel,
+   
 }
 window.cs = boardService
 
@@ -133,6 +135,7 @@ async function removeTask(boardId, groupId, taskId) {
 async function updateTask(boardId, groupId, taskToSave) {
     const board = await getById(boardId)
 
+
     const groupIdx = board.groups.findIndex(group => group.id === groupId)
     if (groupIdx === -1) throw new Error('Group not found')
 
@@ -143,6 +146,24 @@ async function updateTask(boardId, groupId, taskToSave) {
         ...board.groups[groupIdx].tasks[taskIdx],
         ...taskToSave
     }
+    return save(board)
+}
+
+async function moveTask(boardId, sourceGroupId, targetGroupId, taskId, targetIndex) {
+    const board = await getById(boardId)
+
+    const sourceGroup = board.groups.find(group => group.id === sourceGroupId)
+    const targetGroup = board.groups.find(group => group.id === targetGroupId)
+
+    if (!sourceGroup || !targetGroup) throw new Error('Group not found')
+
+    const taskIdx = sourceGroup.tasks.findIndex(task => task.id === taskId)
+    if (taskIdx === -1) throw new Error('Task not found')
+
+    const [task] = sourceGroup.tasks.splice(taskIdx, 1)
+
+    targetGroup.tasks.splice(targetIndex, 0, task)
+
     return save(board)
 }
 

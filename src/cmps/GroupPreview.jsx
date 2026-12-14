@@ -1,3 +1,4 @@
+import { useDroppable } from '@dnd-kit/react'
 import { useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { showSuccessMsg, showErrorMsg } from '../services/event-bus.service'
@@ -10,6 +11,12 @@ export function GroupPreview({ group, onUpdateGroup, onRemoveGroup }) {
     const { boardId } = useParams()
 
     const [isEditing, setIsEditing] = useState(false)
+    const { ref, isDropTarget } = useDroppable({
+    id: `group-${group.id}`,
+    data: {
+        groupId: group.id,
+    },
+})
     const [title, setTitle] = useState(group.title)
     const colors = boardService.getGroupColors()
 
@@ -65,9 +72,10 @@ export function GroupPreview({ group, onUpdateGroup, onRemoveGroup }) {
 
     return (
         <article
-            className="group-preview"
-            style={{ backgroundColor: group.style?.backgroundColor }}
-        >
+    ref={ref}
+    className={`group-preview ${isDropTarget ? 'drop-target' : ''}`}
+    style={{ backgroundColor: group.style?.backgroundColor }}
+>
             <div className="group-header">
                 {isEditing ? (
                     <input
