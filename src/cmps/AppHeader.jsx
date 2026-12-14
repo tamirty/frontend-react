@@ -22,12 +22,12 @@ export function AppHeader() {
 		<header className="app-header full">
 			<nav>
 				<NavLink to="/" className="logo">
-					Trello
+					Trelloading
 				</NavLink>
-				<NavLink to="about">About</NavLink>
-				<NavLink to="board">Board</NavLink>
-				<NavLink to="chat">Chat</NavLink>
-				<NavLink to="review">Review</NavLink>
+				{/* <NavLink to="about">About</NavLink> */}
+				<NavLink to="board">Boards</NavLink>
+				{/* <NavLink to="chat">Chat</NavLink> */}
+				{/* <NavLink to="review">Review</NavLink> */}
 
                 {user?.isAdmin && <NavLink to="/admin">Admin</NavLink>}
 
