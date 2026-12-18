@@ -91,10 +91,6 @@ export function BoardIndex() {
     return (
 
         <section className="board-index">
-            <BoardFilter
-                filterBy={filterBy}
-                setFilterBy={setFilterBy}
-            />
 
             <h2 className="workspace-heading">
                 YOUR WORKSPACES
@@ -102,10 +98,13 @@ export function BoardIndex() {
 
             <header className="workspace-header">
 
-                {/* <div className="workspace-icon">T</div> */}
-
+                <img src="/img/trelloading.webp" alt="Trelloading"/>
                 <h2>Trelloading Workspace</h2>
 
+            <BoardFilter
+                filterBy={filterBy}
+                setFilterBy={setFilterBy}
+            />
             </header>
 
             <BoardList
@@ -115,7 +114,7 @@ export function BoardIndex() {
                 onOpenBoardCreate={onOpenBoardCreate}
                 onToggleStarred={onToggleStarred}
             />
-            
+
             {isBoardFormOpen && (
                 <BoardCreate
                     boardToEdit={boardToEdit}

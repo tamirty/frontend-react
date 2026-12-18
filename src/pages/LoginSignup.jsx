@@ -1,7 +1,7 @@
 import { Outlet, useNavigate } from 'react-router'
 import { NavLink } from 'react-router-dom'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 
 import { userService } from '../services/user'
 import { login, signup } from '../store/actions/user.actions'
@@ -14,49 +14,62 @@ export function LoginSignup() {
                 <NavLink to="login">Login</NavLink>
                 <NavLink to="signup">Signup</NavLink>
             </nav>
-            <Outlet/>
+            <Outlet />
         </div>
     )
 }
 
 export function Login() {
-    const [users, setUsers] = useState([])
-    const [credentials, setCredentials] = useState({ username: '', password: '', fullname: '' })
+    const [credentials, setCredentials] = useState({
+        username: '',
+        password: ''
+    })
 
+    const [error, setError] = useState('')
     const navigate = useNavigate()
-
-    useEffect(() => {
-        loadUsers()
-    }, [])
-
-    async function loadUsers() {
-        const users = await userService.getUsers()
-        setUsers(users)
-    }
-
-    async function onLogin(ev = null) {
-        if (ev) ev.preventDefault()
-
-        if (!credentials.username) return
-        await login(credentials)
-        navigate('/')
-    }
 
     function handleChange(ev) {
         const field = ev.target.name
         const value = ev.target.value
+
         setCredentials({ ...credentials, [field]: value })
     }
-    
+
+    async function onLogin(ev) {
+        ev.preventDefault()
+
+        if (!credentials.username || !credentials.password) return
+
+        try {
+            await login(credentials)
+            navigate('/board')
+        } catch (err) {
+            setError('Login failed. Check your credentials.')
+        }
+    }
+
     return (
         <form className="login-form" onSubmit={onLogin}>
-            <select
+            <input
+                type="text"
                 name="username"
                 value={credentials.username}
-                onChange={handleChange}>
-                    <option value="">Select User</option>
-                    {users.map(user => <option key={user._id} value={user.username}>{user.fullname}</option>)}
-            </select>
+                placeholder="Username"
+                onChange={handleChange}
+                required
+            />
+
+            <input
+                type="password"
+                name="password"
+                value={credentials.password}
+                placeholder="Password"
+                onChange={handleChange}
+                required
+            />
+
+            {error && <p>{error}</p>}
+
             <button>Login</button>
         </form>
     )
@@ -77,7 +90,7 @@ export function Signup() {
         const value = ev.target.value
         setCredentials({ ...credentials, [field]: value })
     }
-    
+
     async function onSignup(ev = null) {
         if (ev) ev.preventDefault()
 

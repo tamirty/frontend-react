@@ -1,103 +1,34 @@
 .board-filter {
-    display: grid;
-    grid-template-columns: 1fr auto;
+    display: flex;
     align-items: center;
-    gap: 0.2em;
-
-    background-color: inherit;
-
-    & h3 {
-        grid-column: 1 / -1;
-        font-size: .9em;
-        margin: 0;
-    }
-
-
-    & input:is([type="text"], [type="number"]) {
-        height: 2.5em;
-        padding: 8px 20px;
-
-        border: 1px solid var(--gray1);
-        border-radius: 8px;
-        border-block-end: 1px solid var(--gray1);
-        font-size: 1em;
-
-        &:focus {
-            outline: none;
-            background-color: var(--gray1);
-        }
-    }
-
-
-    .btn-clear {
-        grid-column: 2;
-        background-color: transparent;
-        border: none;
-        color: inherit;
-        cursor: pointer;
-        font-size: 1.2em;
-    }
-
-    .sort-field,
-    .sort-dir {
-        display: flex;
-        align-items: center;
-        gap: 1em;
-
-        /* margin-inline-start: .4em; */
-
-        font-size: .8em;
-    }
-
-    .sort-dir {
-        grid-column: 2 / 3;
-    }
-
-    >input[type="radio"] {
-        display: none;
-    }
-
-    & label {
-        >span {
-            font-size: .9em;
-            padding: 0.1em 0.3em;
-            outline: 1px solid var(--gray1);
-        }
-
-        &:has(:checked) span {
-            background-color: var(--clr3);
-            color: var(--gray1);
-        }
-    }
+    margin-inline-start: auto;
+    position: relative;
 }
 
-.board-filter {
-    margin-bottom: 24px;
-    gap: 10px;
-    color: #b6c2cf;
-}
-
-.board-filter input:is([type="text"], [type="number"]) {
+.board-filter input[type="text"] {
     box-sizing: border-box;
-    background: #22272b;
+    width: 200px;
+    height: 32px;
+    padding: 6px 30px 6px 12px;
+
+    background-color: #22272b;
     color: #b6c2cf;
-    border: 1px solid #596773;
+    border: 1px solid #454f59;
+    border-radius: 6px;
+    font-size: 14px;
 }
 
-.board-filter input:is([type="text"], [type="number"]):focus {
-    background: #22272b;
+.board-filter input[type="text"]:focus {
     outline: 2px solid #579dff;
 }
 
-.board-filter label>span {
-    display: inline-block;
-    padding: 5px 8px;
-    border-radius: 4px;
-    outline: 1px solid #596773;
+.board-filter .btn-clear {
+    position: absolute;
+    right: 6px;
+    background: transparent;
+    color: #b6c2cf;
+    padding: 4px;
+    margin: 0;
+    border: none;
     cursor: pointer;
-}
-
-.board-filter label:has(:checked)>span {
-    background: #1c2b41;
-    color: #85b8ff;
 }
