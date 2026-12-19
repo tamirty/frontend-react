@@ -1,44 +1,78 @@
+/* Main modal */
+
 .board-create-modal {
     position: fixed;
     inset: 0;
     margin: auto;
     z-index: 1000;
 
-    width: 340px;
-    max-width: calc(100% - 32px);
     box-sizing: border-box;
+    width: 360px;
+    max-width: calc(100% - 32px);
+    max-height: 90dvh;
     padding: 20px;
+    overflow-y: auto;
 
-    background-color: #282e33;
-    color: #b6c2cf;
-
+    background-color: #ffffff;
+    color: #2c2e2f;
     border: none;
     border-radius: 12px;
-    box-shadow: 0 0 0 100vmax #0009,
-                0 8px 24px #0005;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    box-shadow:
+        0 0 0 100vmax #00000066,
+        0 8px 24px #091e4233;
 }
 
+
+/* Header */
+
 .board-create-modal header {
+    position: relative;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
+
+    min-height: 32px;
     margin-bottom: 16px;
 }
 
 .board-create-modal header h3 {
     margin: 0;
     font-size: 16px;
+    font-weight: 600;
+    color: #2c2e2f;
 }
 
 .board-create-modal header button {
-    background: transparent;
-    color: inherit;
-    border: none;
-    font-size: 24px;
+    position: absolute;
+    right: 0;
+
+    display: grid;
+    place-items: center;
+
+    width: 32px;
+    height: 32px;
+    padding: 0;
     margin: 0;
-    padding: 4px 8px;
+
+    background: transparent;
+    color: #505258;
+    border: none;
+    border-radius: 6px;
+
+    font-size: 22px;
     cursor: pointer;
 }
+
+.board-create-modal header button:hover {
+    background-color: #e4e6ea;
+}
+
+
+/* Miniature board preview */
 
 .board-create-preview {
     display: flex;
@@ -46,111 +80,162 @@
     justify-content: center;
     gap: 8px;
 
-    height: 140px;
     box-sizing: border-box;
-    padding: 24px;
-    margin-bottom: 16px;
+    width: 210px;
+    height: 120px;
+    padding: 14px 10px;
+    margin: 0 auto 20px;
+
     border-radius: 8px;
+    box-shadow: 0 2px 6px #091e4226;
 }
 
-.preview-group {
+.board-create-preview .preview-group {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 4px;
 
     flex: 1;
-    padding: 8px;
+    padding: 5px;
 
-    background-color: #161a1d;
-    border-radius: 6px;
+    background-color: #f1f3f4;
+    border-radius: 4px;
 }
 
-.preview-group span {
-    height: 16px;
-    background-color: #454f59;
+.board-create-preview .preview-group span {
+    display: block;
+    height: 14px;
+
+    background-color: #ffffff;
     border-radius: 3px;
+    box-shadow: 0 1px 2px #091e4233;
 }
+
+
+/* Form */
 
 .board-create-modal form {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
+    margin: 0;
 }
 
-.board-create-modal label {
-    font-size: 12px;
+.board-create-modal form label {
+    margin: 0;
+    font-size: 13px;
     font-weight: 600;
+    color: #505258;
 }
+
+
+/* Background colors */
 
 .board-color-options {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
-    gap: 6px;
-    margin-bottom: 8px;
+    gap: 8px;
+    margin-bottom: 12px;
 }
 
 .board-color-options button {
-    height: 36px;
+    display: grid;
+    place-items: center;
+
     width: 100%;
-    margin: 0;
+    height: 36px;
     padding: 0;
+    margin: 0;
 
     border: none;
-    border-radius: 4px;
-    color: white;
+    border-radius: 6px;
+    color: #ffffff;
+
     font-size: 18px;
+    font-weight: 700;
     cursor: pointer;
+
+    transition: filter 0.2s;
 }
 
 .board-color-options button:hover {
-    filter: brightness(1.2);
+    filter: brightness(0.9);
 }
 
-.board-create-modal input {
+.board-color-options button:not(:empty) {
+    outline: 2px solid #1967dc;
+    outline-offset: 2px;
+}
+
+
+/* Board title input */
+
+.board-create-modal input[type="text"] {
     box-sizing: border-box;
     width: 100%;
-    padding: 10px;
+    height: 40px;
+    padding: 8px 12px;
+    margin: 0 0 8px;
 
-    background-color: #22272b;
-    color: #dfe1e6;
+    background-color: #ffffff;
+    color: #2c2e2f;
 
-    border: 1px solid #738496;
-    border-radius: 4px;
-    font: inherit;
+    border: 1px solid #b7b9be;
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.board-create-modal input::placeholder {
+    color: #626f86;
 }
 
 .board-create-modal input:focus {
-    outline: 2px solid #579dff;
+    border-color: #388bff;
+    outline: 1px solid #388bff;
 }
 
-.create-board-btn {
-    margin: 8px 0 0;
-    padding: 10px;
 
-    background-color: #579dff;
-    color: #1d2125;
+/* Create and Cancel buttons */
+
+.board-create-modal .create-board-btn,
+.board-create-modal .cancel-board-btn {
+    width: 100%;
+    height: 38px;
+    padding: 8px 12px;
+    margin: 0;
 
     border: none;
-    border-radius: 4px;
+    border-radius: 6px;
+
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
+
+    transition: background-color 0.2s;
 }
 
-.create-board-btn:disabled {
-    background-color: #333c43;
-    color: #738496;
+.board-create-modal .create-board-btn {
+    background-color: #1967dc;
+    color: #ffffff;
+}
+
+.board-create-modal .create-board-btn:hover {
+    background-color: #1558bc;
+}
+
+.board-create-modal .create-board-btn:disabled {
+    background-color: #f1f3f4;
+    color: #626f86;
     cursor: not-allowed;
 }
 
-.cancel-board-btn {
-    margin: 0;
-    padding: 8px;
-    background: transparent;
-    color: #b6c2cf;
-    border: none;
-    cursor: pointer;
+.board-create-modal .cancel-board-btn {
+    background-color: #f1f3f4;
+    color: #2c2e2f;
 }
 
-.cancel-board-btn:hover {
-    background-color: #ffffff15;
+.board-create-modal .cancel-board-btn:hover {
+    background-color: #dcdfe4;
 }

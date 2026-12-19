@@ -53,28 +53,34 @@
 .add-group-form {
     box-sizing: border-box;
     width: 272px;
-    background: #161a1d;
+    background-color: #f1f3f4;
     border-radius: 12px;
     padding: 8px;
+
     display: flex;
     flex-direction: column;
     gap: 8px;
+
+    box-shadow: 0 1px 2px #0004;
 }
 
 .add-group-form input {
     box-sizing: border-box;
     width: 100%;
     padding: 8px;
-    background: #22272b;
-    color: #b6c2cf;
-    border: 2px solid #579dff;
+
+    background-color: #ffffff;
+    color: #2b2b2d;
+    border: 2px solid #388bff;
     border-radius: 5px;
+
+    font-size: 14px;
+    outline: none;
 }
 
 .add-group-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
 }
 
 .add-group-actions button {
@@ -82,12 +88,40 @@
 }
 
 .add-group-actions button[type="submit"] {
-    background: #579dff;
-    color: #1d2125;
+    background-color: #1967dc;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 6px;
+
+    padding: 6px 12px;
+    margin: 0;
+
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.add-group-actions button[type="submit"]:hover {
+    background-color: #1558bc;
+}
+
+.add-group-actions button[type="submit"]:active {
+    background-color: #104493;
 }
 
 .add-group-actions button[type="button"] {
     background: transparent;
-    color: #b6c2cf;
+    color: #515355;
     font-size: 22px;
+}
+
+.task-list>li>button img {
+    width: 14px;
+    height: 14px;
+    display: block;
+    filter: brightness(0) invert(1);
 }

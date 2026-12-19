@@ -23,8 +23,12 @@ export function BoardList({
                     </button>
 
                     <div className="actions">
-                        <button onClick={() => onOpenBoardEdit(board)}>Edit</button>
-                        <button onClick={() => onRemoveBoard(board._id)}>×</button>
+                        <button onClick={() => onOpenBoardEdit(board)}>
+                            <img src="/img/square-pen.svg" alt="Edit board" />
+                        </button>
+                        <button onClick={() => onRemoveBoard(board._id)}>
+                            <img src="/img/trash.svg" alt="Delete board" />
+                        </button>
 
                     </div>
 

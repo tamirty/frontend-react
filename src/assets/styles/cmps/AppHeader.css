@@ -1,76 +1,135 @@
 .app-header {
     display: flex;
-    flex-direction: row;
     align-items: center;
-    justify-content: space-between;
-    gap: 20px;
 
+    box-sizing: border-box;
     width: 100%;
-    min-height: 48px;
-    padding: 8px 16px;
+    height: 55px;
+    padding: 0 20px;
 
-    background-color: #1d2125;
-    color: #b6c2cf;
-    border-bottom: 1px solid #ffffff29;
+    background: linear-gradient(90deg, #332e5c, #20213b);
+    color: #ffffff;
+
+    box-shadow: 0 1px 4px #00000020;
 }
 
 .app-header nav {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 16px;
+    width: 100%;
 }
 
 .app-header nav a {
-    padding: 6px 12px;
-    margin: 0;
-    border-radius: 4px;
-    color: #b6c2cf;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: white;
     font-size: 14px;
     font-weight: 500;
     text-decoration: none;
 }
 
-.app-header nav a:hover {
-    background-color: #333c43;
+
+/* Trelloading logo */
+
+.app-header nav .logo {
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    background: transparent;
+    padding: 0;
 }
 
-.app-header nav a.active {
-    background-color: #1c2b41;
-    color: #579dff;
-    text-decoration: none;
+
+/* Boards button */
+
+.app-header nav .boards-btn {
+    padding: 7px 20px;
+
+    background-color: #7165ed;
+    color: white;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: background-color 0.2s, transform 0.2s;
 }
 
-.app-header .logo {
-    width: auto;
-    max-height: 28px;
+.app-header nav .boards-btn:hover {
+    background-color: #887cfa;
+    transform: translateY(-2px);
 }
 
-.app-header button {
-    margin: 0;
-    border-radius: 4px;
-    background-color: #333c43;
-    color: #b6c2cf;
+
+/* Login */
+
+.app-header .login-link {
+    margin-inline-start: auto;
+    padding: 7px 14px;
+    border-radius: 6px;
 }
 
-.user-info {
+.app-header .login-link:hover {
+    background-color: #ffffff20;
+}
+
+
+/* Logged-in user */
+
+.app-header .user-info {
     display: flex;
     align-items: center;
+    gap: 12px;
     margin-inline-start: auto;
+}
 
-    color: var(--clr1);
+.app-header .user-info img {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+}
 
-    .score {
-        padding: 8px;
-        background-color: var(--clr2);
-        border-radius: 50%;
-        margin: 10px;
 
-        color: var(--gray1);
-    }
+/* Logout button */
 
-    & img {
-        width: 2em;
-        aspect-ratio: 1;
-        border-radius: 50%;
-    }
+.app-header .user-info button {
+    margin: 0;
+    padding: 7px 14px;
+
+    background-color: transparent;
+    color: white;
+    border: none;
+    border-radius: 6px;
+
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.app-header .user-info button:hover {
+    background-color: #ffffff20;
+}
+
+.app-header nav .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    background: transparent;
+    padding: 0;
+}
+
+.app-header nav .logo img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
 }

@@ -1,22 +1,11 @@
-.task-member-picker>button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
+/* Add member button */
+
+.task-details .task-members .task-member-picker > button {
     border-radius: 50%;
-    background: #333c43;
-    color: #b6c2cf;
-    font-size: 20px;
-    border: none;
-    padding: 0;
-    margin: 0;
-    cursor: pointer;
 }
 
-.task-member-picker>button:hover {
-    background: #454f59;
-}
+
+/* Member menu */
 
 .task-member-menu {
     position: fixed;
@@ -24,74 +13,174 @@
     position-try-fallbacks: flip-block, flip-inline;
     inset: auto;
     margin: 8px 0 0;
+
+    box-sizing: border-box;
     width: 280px;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
     padding: 12px;
-    background: #282e33;
-    color: #b6c2cf;
-    border: 1px solid #454f59;
+
+    background-color: #ffffff;
+    color: #2c2e2f;
+    color-scheme: light;
+
+    border: 1px solid #dcdfe4;
     border-radius: 8px;
-    box-shadow: 0 8px 20px #0005;
+
+    box-shadow: 0 8px 16px #091e4226,
+                0 0 1px #091e424f;
 }
+
+
+/* Menu header */
 
 .task-member-menu header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 5px;
+
+    margin-bottom: 8px;
 }
 
 .task-member-menu header h4 {
     margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #505258;
 }
 
+
+/* Close button */
+
 .task-member-menu header button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
+    display: grid;
+    place-items: center;
+
+    width: 32px;
+    height: 32px;
     padding: 0;
     margin: 0;
-    background: transparent;
-    color: inherit;
+
+    background-color: transparent;
+    color: #505258;
+
     border: none;
+    border-radius: 6px;
+
     font-size: 22px;
+    line-height: 1;
+
     cursor: pointer;
+    transition: background-color 0.2s;
 }
+
+.task-member-menu header button:hover {
+    background-color: #e4e6ea;
+}
+
+
+/* Search input */
 
 .task-member-menu input {
     box-sizing: border-box;
     width: 100%;
-    padding: 8px;
-    background: #22272b;
-    color: inherit;
-    border: 1px solid #738496;
-    border-radius: 4px;
+
+    padding: 8px 12px;
+    margin: 0;
+
+    background-color: #ffffff;
+    color: #2c2e2f;
+
+    border: 1px solid #b7b9be;
+    border-radius: 5px;
+
+    font-family: inherit;
+    font-size: 14px;
 }
 
-.task-member-menu h5 {
-    margin: 12px 0 8px;
+.task-member-menu input:focus {
+    outline: 2px solid #388bff;
+    border-color: transparent;
 }
+
+.task-member-menu input::placeholder {
+    color: #626f86;
+}
+
+
+/* Members section heading */
+
+.task-member-menu h5 {
+    margin: 14px 0 8px;
+
+    color: #505258;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* Member options */
 
 .member-option {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
+
+    box-sizing: border-box;
     width: 100%;
-    padding: 6px;
+    padding: 6px 8px;
     margin: 0;
-    background: transparent;
-    color: inherit;
+
+    background-color: transparent;
+    color: #2c2e2f;
+
     border: none;
-    border-radius: 4px;
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
     text-align: left;
+
     cursor: pointer;
+    transition: background-color 0.2s;
 }
 
 .member-option:hover {
-    background: #ffffff15;
+    background-color: #f1f3f4;
 }
 
+.member-option:active {
+    background-color: #dcdfe4;
+}
+
+
+/* Member avatars */
+
+.member-option .user-avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+
+/* Selected member checkmark */
+
 .member-check {
-    margin-left: auto;
+    margin-inline-start: auto;
+
+    color: #1967dc;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+
+/* Menu separator */
+
+.task-member-menu hr {
+    border: none;
+    border-top: 1px solid #dcdfe4;
+    margin: 12px 0;
 }

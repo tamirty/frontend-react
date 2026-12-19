@@ -27,6 +27,8 @@
 @import "cmps/board/BoardCreate";
 @import "cmps/board/GroupList";
 @import "cmps/board/GroupPreview";
+@import "cmps/board/TaskList";
+@import "cmps/board/TaskPreview";
 @import "cmps/board/TaskDetails";
 @import "cmps/board/TaskLabelPicker";
 @import "cmps/board/UserAvatar";

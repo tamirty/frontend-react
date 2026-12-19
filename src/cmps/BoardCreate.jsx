@@ -4,12 +4,19 @@ export function BoardCreate({ boardToEdit, onSaveBoard, onClose }) {
 
     const colors = [
         'linear-gradient(135deg, #6554c0, #cd75b7)',
-        '#0079bf',
-        '#89609e',
-        '#519839',
-        '#d29034',
-        '#b04632',
+        'linear-gradient(135deg, #0747a6, #00b8d9)',
+        'linear-gradient(135deg, #403294, #8f72ff)',
+        'linear-gradient(135deg, #c52f64, #ff9f50)',
+        'linear-gradient(135deg, #00675b, #42d6a4)',
+        'linear-gradient(135deg, #102a56, #347cf2)',
+        'linear-gradient(135deg, #662280, #ed579b)',
+        'linear-gradient(135deg, #98243c, #ff7043)',
+        'linear-gradient(135deg, #037c68, #adcd42)',
+        'linear-gradient(135deg, #30236b, #006e94 55%, #59e0c4)',
+        'linear-gradient(135deg, #4d40c4, #a364d8 55%, #ff99bc)',
+        'linear-gradient(135deg, #c55314, #ffd25c)',
     ]
+
 
     const [title, setTitle] = useState(boardToEdit?.title || '')
     const [color, setColor] = useState(boardToEdit?.style?.backgroundColor || colors[0])

@@ -7,6 +7,7 @@ import { showSuccessMsg, showErrorMsg } from '../services/event-bus.service'
 import { boardService } from '../services/board/'
 import { userService } from '../services/user'
 
+import { BoardPreview } from '../cmps/BoardPreview'
 import { BoardList } from '../cmps/BoardList'
 import { BoardFilter } from '../cmps/BoardFilter'
 import { BoardCreate } from '../cmps/BoardCreate'
@@ -88,9 +89,41 @@ export function BoardIndex() {
         }
     }
 
+    const templateBoards = boards.slice(0, 4)
+    const popularBoards = boards.slice(4, 8)
+
     return (
 
         <section className="board-index">
+
+            <BoardFilter
+                filterBy={filterBy}
+                setFilterBy={setFilterBy}
+            />
+
+            <section className="featured-section">
+                <h2>Templates</h2>
+
+                <ul className="board-list">
+                    {templateBoards.map(board =>
+                        <li key={board._id}>
+                            <BoardPreview board={board} />
+                        </li>
+                    )}
+                </ul>
+            </section>
+
+            <section className="featured-section">
+                <h2>Popular boards</h2>
+
+                <ul className="board-list">
+                    {popularBoards.map(board =>
+                        <li key={board._id}>
+                            <BoardPreview board={board} />
+                        </li>
+                    )}
+                </ul>
+            </section>
 
             <h2 className="workspace-heading">
                 YOUR WORKSPACES
@@ -98,13 +131,10 @@ export function BoardIndex() {
 
             <header className="workspace-header">
 
-                <img src="/img/trelloading.webp" alt="Trelloading"/>
+                <img src="/img/trelloading.webp" alt="Trelloading" />
                 <h2>Trelloading Workspace</h2>
 
-            <BoardFilter
-                filterBy={filterBy}
-                setFilterBy={setFilterBy}
-            />
+
             </header>
 
             <BoardList

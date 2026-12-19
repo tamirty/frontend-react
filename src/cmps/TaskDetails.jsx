@@ -7,6 +7,7 @@ import { updateTask } from '../store/actions/task.actions'
 import { addLabel, updateLabel, removeLabel } from '../store/actions/label.actions'
 import { UserAvatar } from './UserAvatar'
 import { TaskMemberPicker } from './TaskMemberPicker'
+import { showErrorMsg } from '../services/event-bus.service'
 
 export function TaskDetails() {
     const { boardId, groupId, taskId } = useParams()
@@ -23,6 +24,9 @@ export function TaskDetails() {
     useEffect(() => {
         setTitle(task?.title || '')
     }, [task?.title, taskId])
+
+    const [isEditingDescription, setIsEditingDescription] = useState(false)
+    const [description, setDescription] = useState('')
 
     if (!task) return <div>Task not found</div>
 
@@ -97,6 +101,22 @@ export function TaskDetails() {
         } catch (err) {
             setTitle(task.title)
             console.log('Cannot update task title', err)
+        }
+    }
+
+    function onEditDescription() {
+        setDescription(task.description || '')
+        setIsEditingDescription(true)
+    }
+
+    async function onSaveDescription() {
+        const taskToSave = { ...task, description }
+
+        try {
+            await updateTask(boardId, groupId, taskToSave)
+            setIsEditingDescription(false)
+        } catch (err) {
+            showErrorMsg('Cannot update description')
         }
     }
 
@@ -214,12 +234,50 @@ export function TaskDetails() {
 
                     <div className="task-description">
                         <h4>Description</h4>
-                        <p>{task.description || 'No description yet'}</p>
+
+                        {isEditingDescription ? (
+                            <div className="description-editor">
+                                <textarea
+                                    value={description}
+                                    onChange={ev => setDescription(ev.target.value)}
+                                    onKeyDown={ev => {
+                                        if (ev.key === 'Escape') {
+                                            setIsEditingDescription(false)
+                                        }
+                                    }}
+                                    placeholder="Add a more detailed description..."
+                                    autoFocus
+                                />
+
+                                <div className="description-actions">
+                                    <button
+                                        className="save-description-btn"
+                                        onClick={onSaveDescription}
+                                    >
+                                        Save
+                                    </button>
+
+                                    <button
+                                        className="cancel-description-btn"
+                                        onClick={() => setIsEditingDescription(false)}
+                                    >
+                                        Cancel
+                                    </button>
+                                </div>
+                            </div>
+                        ) : (
+                            <button
+                                className="description-preview"
+                                onClick={onEditDescription}
+                            >
+                                {task.description || 'Add a more detailed description...'}
+                            </button>
+                        )}
                     </div>
 
                 </div>
 
-                <aside className="task-activity">
+                {/* <aside className="task-activity"> */}
 
                     {/* <h4>Comments and activity</h4>
 
@@ -228,7 +286,7 @@ export function TaskDetails() {
                         placeholder="Write a comment..."
                     /> */}
 
-                    <div className="activity-item">
+                    {/* <div className="activity-item">
                         <div>
                             <span className="activity-member">
                                 {task.byMember?.fullname}
@@ -237,7 +295,7 @@ export function TaskDetails() {
                         </div>
                     </div>
 
-                </aside>
+                </aside> */}
 
             </div>
 

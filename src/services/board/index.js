@@ -41,7 +41,7 @@ function getEmptyGroup() {
         title: '',
         archivedAt: null,
         tasks: [],
-        style: { backgroundColor: '#101418' }
+        style: {}
     }
 }
 
@@ -73,16 +73,16 @@ function getDefaultFilter() {
 
 function getGroupColors() {
     return [
-        '#164b35',
-        '#533f04',
-        '#5f3811',
-        '#5d1f1a',
-        '#352c63',
-        '#09326c',
-        '#164555',
-        '#37471f',
-        '#50253f',
-        '#4a354f'
+        '#F18476', // Coral
+        '#F29A58', // Peach
+        '#E7B337', // Honey
+        '#A4C35F', // Pistachio
+        '#55BC97', // Mint
+        '#61B6EA', // Sky
+        '#94A5F5', // Periwinkle
+        '#C28AE6', // Lilac
+        '#EA83AD', // Rose
+        '#CEAA89', // Sand
     ]
 }
 

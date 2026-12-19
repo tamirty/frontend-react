@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { useParams } from 'react-router-dom'
 import { showSuccessMsg, showErrorMsg } from '../services/event-bus.service'
 
@@ -13,6 +13,11 @@ export function GroupPreview({ group, onUpdateGroup, onRemoveGroup }) {
 
     const [isEditing, setIsEditing] = useState(false)
     const [title, setTitle] = useState(group.title)
+    const [isAddingTask, setIsAddingTask] = useState(false)
+    const [taskTitle, setTaskTitle] = useState('')
+    const [isSavingTask, setIsSavingTask] = useState(false)
+
+    const taskInputRef = useRef(null)
     const colors = boardService.getGroupColors()
 
     const {
@@ -50,18 +55,35 @@ export function GroupPreview({ group, onUpdateGroup, onRemoveGroup }) {
         onUpdateGroup({ ...group, title })
     }
 
-    async function onAddTask() {
-        const task = boardService.getEmptyTask()
-        task.title = prompt('Task name?')
+    async function onAddTask(ev) {
+        ev.preventDefault()
 
-        if (!task.title?.trim()) return
+        if (!taskTitle.trim() || isSavingTask) return
+
+        const task = boardService.getEmptyTask()
+        task.title = taskTitle.trim()
 
         try {
+            setIsSavingTask(true)
+
             await addNewTask(boardId, group.id, task)
+
+            setTaskTitle('')
+            setIsAddingTask(false)
+
             showSuccessMsg('Task added')
         } catch (err) {
             showErrorMsg('Cannot add task')
+        } finally {
+            setIsSavingTask(false)
         }
+    }
+
+    function onCancelAddTask() {
+        if (isSavingTask) return
+
+        setTaskTitle('')
+        setIsAddingTask(false)
     }
 
     async function onRemoveTask(taskId) {
@@ -75,12 +97,7 @@ export function GroupPreview({ group, onUpdateGroup, onRemoveGroup }) {
         }
     }
 
-    async function onUpdateTask(task) {
-        const title = prompt('New title?', task.title)
-        if (!title?.trim()) return
-
-        const taskToSave = { ...task, title }
-
+    async function onUpdateTask(taskToSave) {
         try {
             await updateTask(boardId, group.id, taskToSave)
             showSuccessMsg(`Task updated (id: ${task.id})`)
@@ -93,7 +110,10 @@ export function GroupPreview({ group, onUpdateGroup, onRemoveGroup }) {
         <article
             ref={setNodeRef}
             className={`group-preview ${isOver ? 'drag-over' : ''}`}
-            style={style}
+            style={{
+                backgroundColor: group.style?.backgroundColor,
+                color: group.style?.backgroundColor ? '#ffffff' : '#2c2e2f'
+            }}
             {...attributes}
             onPointerDown={ev => {
                 if (ev.target.closest(
@@ -186,7 +206,15 @@ export function GroupPreview({ group, onUpdateGroup, onRemoveGroup }) {
                     >
                         Delete list
                     </button>
-                    <button className="add-task-btn" onClick={onAddTask}>Add Card</button>
+                    <button
+                        className="add-task-btn"
+                        popovertarget={`menu-${group.id}`}
+                        popovertargetaction="hide"
+                        onClick={() => setIsAddingTask(true)}
+                    >
+                        Add Card
+                    </button>
+
                 </div>
 
             </div>
@@ -198,9 +226,60 @@ export function GroupPreview({ group, onUpdateGroup, onRemoveGroup }) {
                 onUpdateTask={onUpdateTask}
             />
 
-            <button className="add-task-btn" onClick={onAddTask}>
-                + Add a card
-            </button>
+            {isAddingTask ? (
+                <form
+                    className="add-task-form"
+                    onSubmit={onAddTask}
+                    onPointerDown={ev => ev.stopPropagation()}
+                    onKeyDown={ev => {
+                        ev.stopPropagation()
+
+                        if (ev.key === 'Escape') {
+                            onCancelAddTask()
+                        }
+                    }}
+                >
+                    <textarea
+                        ref={taskInputRef}
+                        placeholder="Enter a title for this card..."
+                        value={taskTitle}
+                        onChange={ev => setTaskTitle(ev.target.value)}
+                        onKeyDown={ev => {
+                            if (ev.key === 'Enter' && !ev.shiftKey) {
+                                ev.preventDefault()
+                                ev.currentTarget.form.requestSubmit()
+                            }
+                        }}
+                        readOnly={isSavingTask}
+                        autoFocus
+                    />
+
+                    <div className="add-task-actions">
+                        <button
+                            type="submit"
+                            disabled={isSavingTask || !taskTitle.trim()}
+                        >
+                            Add card
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={onCancelAddTask}
+                            aria-label="Cancel adding card"
+                        >
+                            ×
+                        </button>
+                    </div>
+                </form>
+            ) : (
+                <button
+                    className="add-task-btn"
+                    onPointerDown={ev => ev.stopPropagation()}
+                    onClick={() => setIsAddingTask(true)}
+                >
+                    + Add a card
+                </button>
+            )}
         </article>
     )
 }

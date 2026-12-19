@@ -22,14 +22,15 @@ export function AppHeader() {
 		<header className="app-header full">
 			<nav>
 				<NavLink to="/" className="logo">
+					<img src="/img/trelloading.webp" alt="" />
 					Trelloading
 				</NavLink>
 				{/* <NavLink to="about">About</NavLink> */}
-				<NavLink to="board">Boards</NavLink>
+				<NavLink to="/board" className="boards-btn">Boards</NavLink>
 				{/* <NavLink to="chat">Chat</NavLink> */}
 				{/* <NavLink to="review">Review</NavLink> */}
 
-                {user?.isAdmin && <NavLink to="/admin">Admin</NavLink>}
+				{user?.isAdmin && <NavLink to="/admin">Admin</NavLink>}
 
 				{!user && <NavLink to="auth/login" className="login-link">Login</NavLink>}
 				{user && (
@@ -38,7 +39,7 @@ export function AppHeader() {
 							{user.imgUrl && <img src={user.imgUrl} />}
 							{user.fullname}
 						</Link>
-						<span className="score">{user.score?.toLocaleString()}</span>
+						{/* <span className="score">{user.score?.toLocaleString()}</span> */}
 						<button onClick={onLogout}>logout</button>
 					</div>
 				)}

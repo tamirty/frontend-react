@@ -6,7 +6,7 @@ import { UserAvatar } from './UserAvatar'
 import { useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 
-export function TaskPreview({ task, groupId }) {
+export function TaskPreview({ task, groupId, isEditing, onSaveTitle }) {
 
     const { boardId } = useParams()
     const board = useSelector(storeState => storeState.boardModule.board)
@@ -36,6 +36,7 @@ export function TaskPreview({ task, groupId }) {
         isDragging
     } = useSortable({
         id: task.id,
+        disabled: isEditing,
         data: {
             type: 'task',
             groupId
@@ -82,16 +83,60 @@ export function TaskPreview({ task, groupId }) {
                     </div>
                 )}
 
-                {task.title}
+                {isEditing ? (
+                    <input
+                        className="task-title-input"
+                        type="text"
+                        defaultValue={task.title}
+                        onClick={ev => ev.stopPropagation()}
+                        onPointerDown={ev => ev.stopPropagation()}
+                        onBlur={ev => onSaveTitle(task, ev.target.value)}
+                        onKeyDown={ev => {
+                            ev.stopPropagation()
 
-                {taskMembers.length > 0 && (
-                    <div className="task-preview-members">
-                        {taskMembers.map(member => (
-                            <UserAvatar
-                                key={member._id}
-                                user={member}
-                            />
-                        ))}
+                            if (ev.key === 'Enter') {
+                                ev.target.blur()
+                            }
+
+                            if (ev.key === 'Escape') {
+                                ev.target.value = task.title
+                                ev.target.blur()
+                            }
+                        }}
+                        autoFocus
+                    />
+                ) : (
+                    task.title
+                )}
+                
+                {(task.dueDate || taskMembers.length > 0) && (
+                    <div className="task-preview-footer">
+
+                        {task.dueDate && (
+                            <div className="task-preview-date">
+                                <img
+                                    src="/img/calendar.svg"
+                                    alt="Due date"
+                                />
+
+                                {new Date(task.dueDate).toLocaleDateString('en-GB', {
+                                    day: 'numeric',
+                                    month: 'short'
+                                })}
+                            </div>
+                        )}
+
+                        {taskMembers.length > 0 && (
+                            <div className="task-preview-members">
+                                {taskMembers.map(member => (
+                                    <UserAvatar
+                                        key={member._id}
+                                        user={member}
+                                    />
+                                ))}
+                            </div>
+                        )}
+
                     </div>
                 )}
 

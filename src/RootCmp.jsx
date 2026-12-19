@@ -1,5 +1,5 @@
 import React from 'react'
-import { Routes, Route } from 'react-router'
+import { Routes, Route, useLocation } from 'react-router'
 
 import { HomePage } from './pages/HomePage'
 import { AboutUs, AboutTeam, AboutVision } from './pages/AboutUs'
@@ -19,10 +19,12 @@ import { LoginSignup, Login, Signup } from './pages/LoginSignup.jsx'
 
 
 export function RootCmp() {
+    const { pathname } = useLocation()    
+
     return (
         <div className="main-container">
-            <AppHeader />
-            <UserMsg />
+            {pathname !== '/' && <AppHeader />}
+            {/* <UserMsg /> */}
 
             <main>
                 <Routes>

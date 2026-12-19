@@ -1,0 +1,83 @@
+/* Task list */
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.task-list > li {
+    position: relative;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+}
+
+
+/* Task action buttons */
+
+.task-list > li > button {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+
+    display: grid;
+    place-items: center;
+
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    margin: 0;
+
+    background-color: #f1f3f4;
+    color: #515355;
+
+    border: none;
+    border-radius: 5px;
+
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+
+    transition: background-color 0.2s;
+}
+
+.task-list > li > button:nth-of-type(2) {
+    right: 32px;
+}
+
+.task-list > li > button:hover {
+    background-color: #dcdfe4;
+}
+
+
+/* Show buttons on hover */
+
+.task-list > li:hover > button,
+.task-list > li:focus-within > button {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+
+/* Edit and delete icons */
+
+.task-list > li > button img {
+    display: block;
+    width: 14px;
+    height: 14px;
+
+    filter: brightness(0);
+    opacity: 0.65;
+}
+
+
+/* Hide buttons while editing */
+
+.task-list > li:has(.task-title-input) > button {
+    display: none;
+}

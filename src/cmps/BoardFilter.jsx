@@ -38,7 +38,7 @@ export function BoardFilter({ filterBy, setFilterBy }) {
                 type="text"
                 name="txt"
                 value={filterToEdit.txt}
-                placeholder="Search"
+                placeholder="Search Boards"
                 onChange={handleChange}
                 required
             />

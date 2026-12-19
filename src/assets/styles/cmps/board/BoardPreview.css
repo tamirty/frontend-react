@@ -1,7 +1,10 @@
+/* Board link */
+
 .board-link {
     display: block;
     width: 100%;
     height: 100%;
+
     color: inherit;
     text-decoration: none;
 }
@@ -10,46 +13,59 @@
     text-decoration: none;
 }
 
+
+/* Board preview */
+
 .board-preview {
     overflow: hidden;
     border-radius: 10px;
-    background-color: #1f1f21;
-    box-shadow: 0 1px 3px #00000080;
+
+    background-color: #ffffff;
+
+    box-shadow: 0 1px 2px #091e4226,
+                0 0 1px #091e4240;
+
     cursor: pointer;
-}
-
-.board-cover {
-    height: 100px;
-    background: linear-gradient(160deg, #6554c0, #da75bd);
-}
-
-.board-info {
-    padding: 12px;
-    color: #d5d6d8;
-    font-size: 16px;
-    font-weight: 400;
+    transition: box-shadow 0.2s;
 }
 
 .board-preview:hover {
-    background-color: #303033;
+    box-shadow: 0 4px 10px #091e4233;
 }
 
-.board-preview:hover .board-cover {
-    filter: brightness(1.1);
-}
 
-.board-preview {
-    background: #22272b;
-    border-radius: 8px;
-}
+/* Board cover */
 
 .board-cover {
     height: 84px;
+    background: linear-gradient(135deg, #6554c0, #cd75b7);
+
+    transition: filter 0.2s;
 }
 
+.board-preview:hover .board-cover {
+    filter: brightness(0.9);
+}
+
+
+/* Board title */
+
 .board-info {
-    color: #b6c2cf;
+    display: flex;
+    align-items: center;
+
+    min-height: 46px;
     padding: 10px 12px;
+
+    background-color: #ffffff;
+    color: #2c2e2f;
+
     font-size: 14px;
     font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.board-preview:hover .board-info {
+    background-color: #f7f8f9;
 }
